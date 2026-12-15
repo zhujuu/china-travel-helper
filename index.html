@@ -2955,7 +2955,8 @@ $('#su-go').onclick=()=>{if(newT){if(!$('#su-s').value||!$('#su-e').value){toast
   closeSetup();wxCache={};nearC=null;nearRes=[];header();buildTabs();if(map){const c=city();map.setView([c.lat,c.lng],14)}go('home');
   toast(`${city().ko}행 탑승권이 나왔어요`);if(changed||!S.culSeen){S.culSeen=1;save();setTimeout(()=>culOpen('c'),900)}autoFoot()};
 /* 시작: 착륙 차임 + 기내 안내방송 */
-const PA=[['zh','女士们，先生们，大家好，我是本次航班的机长。','손님 여러분, 안녕하십니까. 기장입니다.'],['zh','我们的飞机即将降落在中国。','우리 비행기는 곧 중국에 착륙합니다.'],['zh','中国有十四亿人口，每个地方的美食、风景和方言都不一样。','중국은 14억 명이 사는 나라로, 지역마다 음식과 풍경, 말이 모두 다릅니다.'],['zh','当地时间比韩国慢一个小时，付款大多使用支付宝和微信支付。','현지 시각은 한국보다 한 시간 느리고, 결제는 대부분 알리페이와 위챗페이로 합니다.'],['zh','请系好安全带，并准备好入境卡二维码。','좌석 벨트를 매 주시고, 입국카드 QR을 준비해 주십시오.'],['zh','欢迎来到中国，祝您旅途愉快！谢谢！','중국에 오신 것을 환영합니다. 여러분의 여행이 즐겁길 바랍니다. 감사합니다.']];
+let PA=[];
+function paList(){let c='';try{const k=T()&&T().city;c=k&&CT[k]?CT[k]:''}catch(e){}const zh=c?c.zh:'中国',ko=c?c.ko:'중국';return [['zh','尊敬的女士们、先生们：欢迎来到'+zh+'！','존경하는 신사 숙녀 여러분, '+ko+'에 오신 것을 환영합니다!'],['zh','中国幅员辽阔、历史悠久，每一座城市都有不同的风景和美食。','중국은 땅이 넓고 역사가 깊어, 도시마다 저마다 다른 풍경과 음식이 있습니다.'],['zh','祝您旅途愉快！','즐거운 여행 되시길 바랍니다!']]}
 let paOn=false,paTm=null;
 function chime(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ac=new A(),t=ac.currentTime;
   [[1318.5,0],[1046.5,.62]].forEach(([f,d])=>{[1,2.01,3.02].forEach((h,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime([.32,.08,.03][k],t+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+2.2);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+2.3)})});
@@ -2965,7 +2966,7 @@ function paLine(i){if(!paOn)return;if(i>=PA.length){paEnd();return}const [l,t,ko
   const next=()=>{if(paOn)paTm=setTimeout(()=>paLine(i+1),300)};
   if(window.speechSynthesis&&!S.paMute){const u=new SpeechSynthesisUtterance(t);u.lang=l==='zh'?'zh-CN':'ko-KR';u.rate=1;u.pitch=1;const v=paVoice(l);if(v)u.voice=v;let done=0;const fin=()=>{if(!done){done=1;next()}};u.onend=fin;u.onerror=fin;paTm=setTimeout(fin,t.length*(l==='zh'?300:190)+2500);speechSynthesis.speak(u)}
   else paTm=setTimeout(next,(ko||t).length*75+700)}
-function paStart(mute){S.paMute=!!mute;paOn=true;const pa=$('#pa');$('#intro').classList.add('paing');pa.classList.add('on');$('#pad').innerHTML=PA.map(()=>'<i></i>').join('');$('#pat').textContent='';
+function paStart(mute){PA=paList();S.paMute=!!mute;paOn=true;const pa=$('#pa');$('#intro').classList.add('paing');pa.classList.add('on');$('#pad').innerHTML=PA.map(()=>'<i></i>').join('');$('#pat').textContent='';
   if(!mute){chime();try{speechSynthesis.cancel()}catch(e){}paTm=setTimeout(()=>paLine(0),1700)}else paLine(0)}
 function paEnd(){paOn=false;clearTimeout(paTm);try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}$('#pa').classList.remove('on');$('#intro').classList.remove('paing');$('#intro').style.display='none';pickOpen()}
 if(window.speechSynthesis)speechSynthesis.getVoices();
