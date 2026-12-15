@@ -2151,53 +2151,35 @@ main,.top{transition:transform .5s var(--spring),filter .5s,border-radius .5s}
 .pa-dots i{flex:1;height:2px;background:#33333b;border-radius:2px}
 .pa-dots i.on{background:#e8e2d6}
 .pa-skip{display:block;margin:8px 0 0 auto;border:0;background:none;color:#9a9aa4;font-size:13px;padding:4px}
-/* ───── 여행지 고르기: 종이·잉크 톤으로 다시 ───── */
-.pick{--pp:#f1ece2;--pi:#1c1a17;--pm:#7a7268;--pl:#d9d1c3;--pr:#b8321d;background:var(--pp);color:var(--pi)}
-.pick::before,.pick::after,.pk-bg,.pick>.grain{display:none!important}
-.pk-x{background:transparent;color:var(--pi);border:1px solid var(--pl);border-radius:10px}
-.pk-lt{font-size:13px;letter-spacing:.08em;opacity:1;color:var(--pi);font-weight:800;font-variant-numeric:tabular-nums}
-.pk-lt em{font-style:normal;color:var(--pm);font-weight:600}
-.pick h1,.pick h2{color:var(--pi)}
-.pick h1{font-size:32px;font-weight:900}
-.pick h2{font-size:27px;font-weight:900;letter-spacing:-.035em;margin:10px 0 4px}
-.pk-s{color:var(--pm);opacity:1}
-.pk-prog{gap:0;margin-bottom:26px;height:2px;background:var(--pl)}
-.pk-prog i{height:2px;border-radius:0;background:transparent}
-.pk-prog i.dn,.pk-prog i.on::after{background:var(--pi)}
-.pk-opts{gap:0;margin-top:18px;border-top:1px solid var(--pl)}
-.pk-opts.g2{gap:0 14px}
-.pk-o,.pk-opts.g2 .pk-o{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;min-height:62px!important;gap:14px;border:0;border-bottom:1px solid var(--pl);border-radius:0;background:transparent;color:var(--pi);padding:12px 4px;transform:none!important;transition:background .2s}
-.pk-opts.g2 .pk-o:last-child:nth-child(odd){grid-column:auto}
-.pk-ch{width:34px;flex:none;font-family:'Songti SC','STSong','Noto Serif SC','Noto Serif CJK SC','SimSun',serif;font-size:27px;font-weight:700;line-height:1;color:var(--pi);text-align:center}
-.pk-o b{flex:1;font-size:15.5px;font-weight:700;line-height:1.3;word-break:keep-all}
-.pk-ck{width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid var(--pl);display:grid;place-items:center;color:transparent;transition:all .2s}
-.pk-o:hover{background:rgba(28,26,23,.035)}
-.pk-o.on{background:transparent}
-.pk-o.on .pk-ch{color:var(--pr)}
-.pk-o.on .pk-ck{background:var(--pi);border-color:var(--pi);color:var(--pp)}
-.pk-back{color:var(--pi);opacity:.7}
-.pk-next{background:var(--pi);color:var(--pp);border-radius:10px;min-height:50px}
-.pk-next:disabled{opacity:.25}
-.pk-big{background:#fbf8f2!important;border:1px solid var(--pl)!important;color:var(--pi)!important;border-radius:14px!important;box-shadow:none!important;backdrop-filter:none!important}
-.pk-big.hot{background:var(--pi)!important;color:var(--pp)!important;border-color:var(--pi)!important}
-.pk-big .pk-ill{background:transparent!important;border:1px solid var(--pl);border-radius:12px!important;color:var(--pi)}
-.pk-big.hot .pk-ill{border-color:rgba(241,236,226,.3);color:var(--pp)}
-.pk-big small{opacity:.65}
-.pk-map path{fill:rgba(28,26,23,.03);stroke:rgba(28,26,23,.45)}
-.pk-map.found path.tp{fill:var(--pr);stroke:var(--pr);filter:none}
-.pk-map .scan{background:linear-gradient(180deg,transparent,rgba(184,50,29,.16),transparent)}
-.pick .pk-st.ana *{color:var(--pi)}
-.pick .flap,.pick .flap *{color:#f1ece2}
-.pick .flap{background:var(--pi)}
-.pick .flap.land,.pick .flap.land *{background:var(--pr);color:#fff}
-.pk-card{background:#fbf8f2;border:1px solid var(--pl);border-radius:16px;box-shadow:none}
-.pk-card.best{background:#fff;border:1px solid var(--pi);box-shadow:0 1px 0 var(--pi)}
-.pk-b{background:var(--pi);border-radius:4px;letter-spacing:.12em}
-.pk-why span{background:transparent;border:1px solid var(--pl);color:var(--pi)}
-.pk-card:not(.best) .pk-why span{color:var(--pi)}
-.pk-go{border-radius:10px!important;background:var(--pi)!important;color:var(--pp)!important}
-.pk-again{color:var(--pi)!important;border-color:var(--pl)!important}
-.pk-inf,.pk-inf p,.pk-inf small,.pk-nm span{color:var(--pi)}
+/* ───── 여행지 고르기: 어두운 구성 유지, 장식 덜기 ───── */
+.pick{background:#111113}
+.pk-bg,.pick>.grain{display:none!important}
+.pk-x{background:rgba(255,255,255,.06)}
+.pk-lt{letter-spacing:.06em;font-size:12.5px;opacity:1;color:#8b8b93;font-weight:700;font-variant-numeric:tabular-nums}
+.pk-lt em{font-style:normal;color:#55555c}
+.pick h2{font-size:26px;letter-spacing:-.03em}
+.pk-s{color:#8b8b93;opacity:1}
+.pk-prog i{height:3px;background:#2a2a2f}
+.pk-o{border:1px solid #2a2a2f;background:#1a1a1d;border-radius:16px;transition:background .15s,border-color .15s}
+.pk-o:hover{border-color:#3a3a40}
+.pk-o.on{background:#f3f3f1;border-color:#f3f3f1;color:#111113;transform:none}
+.pk-ch{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:11px;background:#232327;color:#e9e6df;font-family:'Noto Serif SC','Songti SC','STSong','SimSun',serif;font-size:21px;font-weight:700;line-height:1;transition:background .15s,color .15s}
+.pk-o.on .pk-ch{background:#c8372d;color:#fff}
+.pk-o b{font-size:15.5px;font-weight:700}
+.pk-ck{display:none}
+.pk-opts.g2 .pk-o{min-height:96px}
+.pk-next{border-radius:14px}
+.pk-big{background:#1a1a1d!important;border:1px solid #2a2a2f!important;backdrop-filter:none!important;box-shadow:none!important}
+.pk-big.hot{background:#f3f3f1!important;border-color:#f3f3f1!important}
+.pk-big .pk-ill{background:#232327!important}
+.pk-big.hot .pk-ill{background:#111113!important}
+.pk-map.found path.tp{fill:#c8372d;stroke:#e0574d;filter:none}
+.pk-map .scan{background:linear-gradient(180deg,transparent,rgba(200,55,45,.18),transparent)}
+.pk-card{background:#1a1a1d;border-color:#2a2a2f}
+.pk-card.best{box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.pk-b{background:#c8372d;border-radius:6px}
+.pk-why span{background:#26262a}
+.pk-card.best .pk-why span{background:#efefec}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
